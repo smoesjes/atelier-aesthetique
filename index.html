@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier Aesthetique — Cosmetic Clinic</title>
+  <meta name="description" content="Atelier Aesthetique biedt professionele cosmetische behandelingen in een intieme, persoonlijke sfeer. Botox, fillers en meer — natuurlijke resultaten, vakkundig uitgevoerd.">
+  <meta property="og:title" content="Atelier Aesthetique — Cosmetic Clinic">
+  <meta property="og:description" content="Professionele cosmetische behandelingen in een intieme, persoonlijke sfeer.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://atelieraesthetique.nl">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F0EDE8;
+      --bg-card: #FAFAF8;
+      --text: #3C3C3A;
+      --text-light: #7A7A76;
+      --accent: #3C3C3A;
+      --line: #D5D0C8;
+      --white: #FFFFFF;
+      --font-heading: 'Jost', 'Helvetica Neue', sans-serif;
+      --font-body: 'Jost', 'Helvetica Neue', sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); font-weight: 300; color: var(--text); background: var(--bg); line-height: 1.75; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1.25rem 3rem; display: flex; justify-content: space-between; align-items: center; transition: all 0.5s ease; }
+    nav.scrolled { background: rgba(240, 237, 232, 0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); padding: 0.9rem 3rem; border-bottom: 1px solid var(--line); }
+    .nav-logo { text-decoration: none; display: flex; flex-direction: column; line-height: 1.15; transition: opacity 0.3s ease; }
+    .nav-logo:hover { opacity: 0.7; }
+    .nav-logo-name { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 400; color: var(--text); letter-spacing: 0.04em; transition: font-size 0.5s ease; }
+    nav.scrolled .nav-logo-name { font-size: 1.1rem; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: 0.75rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); text-decoration: none; position: relative; transition: color 0.3s; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 100%; height: 1px; background: var(--text); transform: scaleX(0); transform-origin: right; transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; z-index: 1001; }
+    .nav-toggle span { display: block; width: 22px; height: 1.5px; background: var(--text); margin: 5px 0; transition: all 0.3s ease; }
+    .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 5px); }
+    .nav-toggle.active span:nth-child(2) { opacity: 0; }
+    .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -5px); }
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 6rem 2rem 4rem; position: relative; }
+    .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.3) 0%, transparent 70%); pointer-events: none; }
+    .hero-name { font-family: var(--font-serif); font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 300; color: var(--text); letter-spacing: 0.02em; line-height: 1.1; margin-bottom: 0.5rem; animation: fadeIn 1.2s ease both; }
+    .hero-subtitle { font-size: 0.8rem; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-light); margin-bottom: 2rem; animation: fadeIn 1.2s ease 0.15s both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-tagline { font-family: var(--font-serif); font-size: clamp(1.1rem, 2.5vw, 1.4rem); font-weight: 300; font-style: italic; color: var(--text-light); letter-spacing: 0.03em; margin-bottom: 3rem; animation: fadeIn 1.2s ease 0.3s both; }
+    .hero-line { width: 1px; height: 80px; background: var(--line); animation: growDown 1s ease 0.6s both; }
+    @keyframes growDown { from { transform: scaleY(0); transform-origin: top; } to { transform: scaleY(1); transform-origin: top; } }
+    .hero-scroll { margin-top: 1.5rem; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-light); animation: fadeIn 1s ease 0.9s both; }
+    section { padding: 7rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-light); margin-bottom: 1rem; }
+    .section-title { font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; line-height: 1.2; margin-bottom: 1.5rem; color: var(--text); }
+    .section-divider { width: 40px; height: 1px; background: var(--line); margin: 2rem 0; }
+    #over { background: var(--bg); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-text p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 1.2rem; }
+    .about-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+    .about-visual-box { width: 100%; aspect-ratio: 4/5; background: var(--bg-card); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.5rem; padding: 3rem; }
+    .about-visual-box .big-a { font-family: var(--font-heading); font-size: 3.2rem; font-weight: 300; line-height: 1.15; color: var(--text); letter-spacing: -0.02em; text-align: center; text-transform: lowercase; }
+    .about-visual-box .tagline { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-light); }
+    #behandelingen { background: var(--accent); color: var(--bg); }
+    #behandelingen .section-label { color: rgba(240,237,232,0.5); }
+    #behandelingen .section-title { color: var(--bg); }
+    #behandelingen .section-divider { background: rgba(240,237,232,0.2); }
+    .treatments-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: rgba(240,237,232,0.1); margin-top: 3rem; }
+    .treatment-card { background: var(--accent); padding: 2.5rem; transition: background 0.4s ease; cursor: default; }
+    .treatment-card:hover { background: rgba(255,255,255,0.05); }
+    .treatment-number { font-family: var(--font-serif); font-size: 2.5rem; font-weight: 300; color: rgba(240,237,232,0.2); margin-bottom: 1rem; line-height: 1; }
+    .treatment-name { font-size: 1.1rem; font-weight: 400; letter-spacing: 0.03em; margin-bottom: 0.75rem; color: var(--bg); }
+    .treatment-desc { font-size: 0.85rem; line-height: 1.7; color: rgba(240,237,232,0.6); margin-bottom: 1.5rem; }
+    .treatment-price { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(240,237,232,0.4); padding-top: 1rem; border-top: 1px solid rgba(240,237,232,0.1); }
+    .philosophy { padding: 6rem 2rem; text-align: center; background: var(--bg); }
+    .philosophy-quote { font-family: var(--font-serif); font-size: clamp(1.5rem, 3.5vw, 2.5rem); font-weight: 300; font-style: italic; line-height: 1.5; max-width: 700px; margin: 0 auto; color: var(--text); }
+    .philosophy-quote span { display: block; font-family: var(--font-body); font-style: normal; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-light); margin-top: 2rem; }
+    #contact { background: var(--bg-card); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .contact-info h3 { font-family: var(--font-heading); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.5rem; margin-top: 2rem; }
+    .contact-info h3:first-child { margin-top: 0; }
+    .contact-info p, .contact-info a { font-size: 0.95rem; color: var(--text); text-decoration: none; transition: color 0.3s; }
+    .contact-info a:hover { color: var(--text-light); }
+    .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+    .form-group { position: relative; }
+    .form-group label { display: block; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.5rem; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.85rem 0; font-family: var(--font-body); font-size: 0.9rem; font-weight: 300; color: var(--text); background: transparent; border: none; border-bottom: 1px solid var(--line); outline: none; transition: border-color 0.3s; -webkit-appearance: none; border-radius: 0; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--text); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .btn { display: inline-block; padding: 1rem 2.5rem; font-family: var(--font-body); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; background: var(--text); color: var(--bg); border: 1px solid var(--text); cursor: pointer; transition: all 0.4s ease; text-align: center; text-decoration: none; margin-top: 0.5rem; }
+    .btn:hover { background: transparent; color: var(--text); }
+    footer { padding: 3rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); background: var(--bg); }
+    .footer-left { font-family: var(--font-heading); font-size: 0.85rem; font-weight: 300; letter-spacing: 0.08em; text-transform: lowercase; color: var(--text-light); }
+    .footer-right { font-size: 0.75rem; color: var(--text-light); letter-spacing: 0.05em; }
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      nav.scrolled { padding: 0.75rem 1.5rem; }
+      .nav-toggle { display: block; }
+      .nav-links { position: fixed; top: 0; right: 0; width: 100%; height: 100vh; background: var(--bg); flex-direction: column; justify-content: center; align-items: center; gap: 2rem; transform: translateX(100%); transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+      .nav-links.open { transform: translateX(0); }
+      .nav-links a { font-size: 1rem; letter-spacing: 0.2em; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { order: -1; }
+      .about-visual-box { aspect-ratio: 3/2; }
+      section { padding: 5rem 1.5rem; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2.5rem 1.5rem; }
+      .treatments-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero-name { font-size: clamp(2.2rem, 10vw, 3rem); }
+      .treatment-card { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      <span class="nav-logo-name">Atelier Aesthetique</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#over" onclick="closeNav()">Over</a></li>
+      <li><a href="#behandelingen" onclick="closeNav()">Behandelingen</a></li>
+      <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <section class="hero" id="home">
+    <h1 class="hero-name">Atelier Aesthetique</h1>
+    <p class="hero-subtitle">Cosmetic Clinic</p>
+    <p class="hero-tagline">Natuurlijke schoonheid, vakkundig verfijnd</p>
+    <div class="hero-line"></div>
+    <p class="hero-scroll">Scroll om te ontdekken</p>
+  </section>
+  <section id="over">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p class="section-label">Over het atelier</p>
+          <h2 class="section-title">Waar precisie<br>schoonheid ontmoet</h2>
+          <div class="section-divider"></div>
+          <p>Atelier Aesthetique is een intieme cosmetic clinic waar persoonlijke aandacht centraal staat. In een rustige, huiselijke sfeer bieden wij hoogwaardige cosmetische behandelingen uitgevoerd door ervaren professionals.</p>
+          <p>Wij geloven in subtiliteit — het versterken van uw natuurlijke schoonheid met verfijnde technieken en premium producten. Elk behandelplan wordt op maat samengesteld, afgestemd op uw unieke wensen en gezichtsstructuur.</p>
+          <p>Bij ons geen haast, geen drukte. Alleen ú, en de tijd die nodig is voor een resultaat waar u zich écht goed bij voelt.</p>
+        </div>
+        <div class="about-visual reveal">
+          <div class="about-visual-box">
+            <div class="big-a">Atelier<br>Aesthetique</div>
+            <div class="tagline">Medical Cosmetics</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="philosophy">
+    <div class="container reveal">
+      <p class="philosophy-quote">“Schoonheid zit in de details — het is de kunst van het weglaten, niet van het toevoegen.”<span>Onze filosofie</span></p>
+    </div>
+  </div>
+  <section id="behandelingen">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Behandelingen</p>
+        <h2 class="section-title">Ons aanbod</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="treatments-grid">
+        <div class="treatment-card reveal">
+          <div class="treatment-number">01</div>
+          <h3 class="treatment-name">Botox</h3>
+          <p class="treatment-desc">Verzachting van fijne lijntjes en rimpels in het voorhoofd, fronslijnen en kraaienpootjes. Subtiel en natuurlijk resultaat.</p>
+          <p class="treatment-price">1 zone — € 120  ·  2 zones — € 220  ·  3 zones — € 300</p>
+        </div>
+        <div class="treatment-card reveal">
+          <div class="treatment-number">02</div>
+          <h3 class="treatment-name">Consultatie</h3>
+          <p class="treatment-desc">Een vrijblijvend kennismakingsgesprek waarin we uw wensen bespreken en een persoonlijk behandelplan opstellen.</p>
+          <p class="treatment-price">Gratis</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal">
+          <p class="section-label">Contact</p>
+          <h2 class="section-title">Maak een<br>afspraak</h2>
+          <div class="section-divider"></div>
+          <div class="contact-info">
+            <h3>E-mail</h3>
+            <p><a href="mailto:info@atelieraesthetique.nl">info@atelieraesthetique.nl</a></p>
+            <h3>Telefoon</h3>
+            <p><a href="tel:+31600000000">+31 (0)6 00 000 000</a></p>
+            <h3>Website</h3>
+            <p><a href="https://atelieraesthetique.nl" target="_blank">atelieraesthetique.nl</a></p>
+            <h3>Openingstijden</h3>
+            <p>Op afspraak</p>
+          </div>
+        </div>
+        <div class="reveal">
+          <form class="contact-form" id="contactForm">
+            <div class="form-group"><label for="name">Naam</label><input type="text" id="name" name="name" required></div>
+            <div class="form-group"><label for="email">E-mail</label><input type="email" id="email" name="email" required></div>
+            <div class="form-group"><label for="phone">Telefoonnummer</label><input type="tel" id="phone" name="phone"></div>
+            <div class="form-group"><label for="treatment">Behandeling</label><select id="treatment" name="treatment"><option value="">Selecteer een behandeling</option><option value="botox-1zone">Botox — 1 zone</option><option value="botox-2zones">Botox — 2 zones</option><option value="botox-3zones">Botox — 3 zones</option><option value="consultatie">Gratis Consultatie</option></select></div>
+            <div class="form-group"><label for="message">Bericht</label><textarea id="message" name="message" rows="3"></textarea></div>
+            <button type="submit" class="btn">Verstuur bericht</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-left">atelier aesthetique — medical cosmetics</div>
+    <div class="footer-right">© 2026 Atelier Aesthetique. Alle rechten voorbehouden.</div>
+  </footer>
+  <script>
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => { toggle.classList.toggle('active'); links.classList.toggle('open'); });
+    function closeNav() { toggle.classList.remove('active'); links.classList.remove('open'); }
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => { entries.forEach((entry, i) => { if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('visible'), i * 80); observer.unobserve(entry.target); } }); }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+    document.getElementById('contactForm').addEventListener('submit', (e) => { e.preventDefault(); const btn = e.target.querySelector('.btn'); btn.textContent = 'Verstuurd ✓'; btn.style.background = 'transparent'; btn.style.color = 'var(--text)'; setTimeout(() => { btn.textContent = 'Verstuur bericht'; btn.style.background = ''; btn.style.color = ''; e.target.reset(); }, 3000); });
+  </script>
+</body>
+</html>
